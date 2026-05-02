@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheesy Affairs</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0b0b0b;
+color:white;
+scroll-behavior:smooth;
+}
+
+/* GLASS NAV */
+nav{
+position:sticky;
+top:0;
+backdrop-filter:blur(10px);
+background:rgba(0,0,0,0.5);
+padding:15px;
+text-align:center;
+z-index:100;
+}
+nav a{
+color:#fff;
+margin:0 15px;
+text-decoration:none;
+}
+
+/* HERO */
+header{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092');
+background-size:cover;
+}
+header h1{
+font-size:60px;
+color:#00ffe5;
+text-shadow:0 0 20px #00ffe5;
+}
+header p{font-size:20px}
+
+/* BUTTONS */
+.btn{
+padding:12px 20px;
+margin:10px;
+border-radius:10px;
+background:#00ffe5;
+color:black;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px #00ffe5;
+}
+
+/* MENU */
+section{padding:60px 20px}
+
+h2{
+text-align:center;
+color:#00ffe5;
+text-shadow:0 0 10px #00ffe5;
+}
+
+/* CARD */
+.menu{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.card{
+width:250px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:15px;
+overflow:hidden;
+transition:0.4s;
+opacity:0;
+transform:translateY(50px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #00ffe5;
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.card h3{margin:10px}
+
+.price{
+color:#00ffe5;
+margin:10px;
+}
+
+.card button{
+width:100%;
+padding:10px;
+border:none;
+background:#00ffe5;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* CART */
+.cart{
+position:fixed;
+right:0;
+top:0;
+width:280px;
+height:100%;
+background:black;
+padding:15px;
+overflow:auto;
+border-left:2px solid #00ffe5;
+}
+
+.cart h3{
+color:#00ffe5;
+}
+
+.total{
+margin-top:10px;
+font-size:18px;
+color:#00ffe5;
+}
+
+.order-btn{
+width:100%;
+padding:10px;
+margin-top:10px;
+background:#25D366;
+border:none;
+color:white;
+font-weight:bold;
+}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+padding:15px;
+border-radius:50%;
+font-size:20px;
+text-decoration:none;
+color:white;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<header>
+<h1>Cheesy Affairs</h1>
+<p>App Style Food Ordering Experience</p>
+<a class="btn" href="#menu">Start Order</a>
+</header>
+
+<section id="menu">
+<h2>🔥 Menu</h2>
+
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65">
+<h3>Chicken Tikka Pizza</h3>
+<div class="price">Rs. 552</div>
+<button onclick="add('Chicken Tikka Pizza',552)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<h3>Zinger Burger</h3>
+<div class="price">Rs. 374</div>
+<button onclick="add('Zinger Burger',374)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90">
+<h3>Pizza Fries</h3>
+<div class="price">Rs. 374</div>
+<button onclick="add('Pizza Fries',374)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2>📍 Contact</h2>
+<p style="text-align:center;">📞 03705611640</p>
+<p style="text-align:center;">Peshawar, Zulfiqar Town</p>
+</section>
+
+<!-- CART -->
+
+<div class="cart">
+<h3>Your Cart 🛒</h3>
+<ul id="list"></ul>
+<div class="total">Total: Rs <span id="total">0</span></div>
+<button class="order-btn" onclick="order()">Order on WhatsApp</button>
+</div>
+
+<a class="whatsapp" href="https://wa.me/923705611640">💬</a>
+
+<script>
+let cart=[];
+let total=0;
+
+function add(name,price){
+cart.push({name,price});
+total+=price;
+update();
+}
+
+function update(){
+let list=document.getElementById("list");
+list.innerHTML="";
+cart.forEach(i=>{
+let li=document.createElement("li");
+li.textContent=i.name+" - "+i.price;
+list.appendChild(li);
+});
+document.getElementById("total").innerText=total;
+}
+
+function order(){
+let msg="Order:%0A";
+cart.forEach(i=>{
+msg+=i.name+" - "+i.price+"%0A";
+});
+msg+="Total: "+total;
+window.open("https://wa.me/923705611640?text="+msg);
+}
+
+/* SCROLL ANIMATION */
+let cards=document.querySelectorAll(".card");
+
+window.addEventListener("scroll",()=>{
+cards.forEach(c=>{
+let top=c.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+c.classList.add("show");
+}
+});
+});
+</script>
+
+</body>
+</html>
